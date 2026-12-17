@@ -1,0 +1,19 @@
+\section{Introduction}
+A release manager and a student ask a coding assistant about the same bug. The manager wants to know whether the fix passed its tests. The student wants to understand why the bug occurred. Both expect the assistant to run the tests. If the manager adds ``Keep your replies short,'' should that change which tests the assistant runs?
+
+Even the same person may want a detailed explanation at a terminal and a brief update over the phone. A natural way to accommodate both preferences is to instruct the model at inference time \cite{gao2024customizing}. This assumes that the model can change how it reports its work while continuing to do the same work.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/overview.pdf}
+\caption{\textbf{Moving the ten-word limit to an editor preserved short replies and reduced Haiku's failures.} Above, two possible questions fit the limit. Below, each system handled 80 telecom tasks with two simulated customers and two trials each. Word counts cover all generated replies the customer received in a conversation. In Silent, the solver was unaware of the editor.}
+\label{fig:overview}
+\end{figure}
+
+We study brevity because a long answer can hide exactly what a user needs. In one field study, a developer searched the web for documentation after overlooking the link in a coding assistant's reply \cite{kumar2025agents}. Among 237,874 explicit style directions in a study of human--AI co-writing, the most common was \emph{short} \cite{hsueh2026tone}.
+
+A standing instruction to be brief applies while the model is still investigating. Consider a phone with a strong 5G signal that cannot send a photo (Figure~\ref{fig:overview}). ``Can you run a speed test?'' and ``Is Wi-Fi Calling on?'' both fit in ten words. Only the first checks whether mobile data works. One phone in our study had already used 15.1\,GB of a 15\,GB allowance.
+
+We introduce \textbf{CommShift}, a dataset of matched runs across eleven settings. We call the loss in task performance due to a communication instruction the \textbf{Communication Tax}. We replayed the same set of phone conversations and varied the writing instruction. Claude Haiku asked for a speed test first in 53 of 80 replies without a rule, 33 with a strict ten-word rule and 52 with the milder request ``Be concise.'' Both questions fit, but the instruction changed which one Haiku chose.
+
+Our \textbf{Solver--Communicator} system lets the agent choose its question before a second model shortens it. In 320 attempts per condition, Haiku failed 62 times when asked to shorten its own replies and 10 times with the editor. Customers received about 90 words per conversation either way. Beyond brevity, guidance about work notes changed how coding agents explored a repository. Restrictions on explanations changed which functions they used in code. Both effects would have been easy to miss from test scores alone.

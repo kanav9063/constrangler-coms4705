@@ -1,0 +1,12 @@
+\begin{abstract}
+Can we control how large language models (LLMs) communicate independently of how they perform a task?
+As LLMs increasingly operate in interactive environments, they must adapt their communication to diverse user preferences while maintaining their ability to solve complex tasks.
+We investigate this tension through brevity, one of the most frequently requested styles in a large-scale study of human--AI co-writing.
+We introduce \textbf{CommShift}, a dataset spanning eleven evaluation settings designed to systematically investigate the relationship between communication preferences and task execution.
+Evaluating eight open- and closed-weight models on CommShift, we uncover a \textbf{Communication Tax}, whereby instructions intended solely to govern communication alter how models investigate problems, use tools, and ultimately perform tasks.
+Controlled experiments reveal that these instructions can influence which questions models choose to ask, even when the questions themselves satisfy the imposed communication constraints.
+Leveraging this insight, we introduce \textbf{Solver--Communicator}, an architecture that decouples task execution from the enforcement of communication preferences.
+On $\tau^{2}$-bench telecommunications, our approach reduces Claude Haiku's task failures by 84\% relative to a strict ten-word prompt while improving compliance with the same limit.
+Beyond brevity, instructions about work notes change how coding agents explore repositories, and restrictions on function names in explanations change which functions appear in the code.
+Taken together, our findings challenge the assumption that communication preferences can be independently controlled through prompting and suggest that the apparent trade-off between personalization and task performance may arise from how these preferences are implemented.
+\end{abstract}

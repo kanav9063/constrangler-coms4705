@@ -1,0 +1,6 @@
+\section{Related work}
+\paragraph{Following a rule and solving a task.}
+Instruction-following benchmarks test whether outputs obey verifiable requirements such as word limits \cite{zhou2023ifeval}. Format restrictions can also reduce accuracy \cite{tam2024speak}. In multi-turn dialogue, shorter responses sometimes accompany \emph{better} performance \cite{laban}. An easy task might itself elicit a short reply. We assign the rule before the agent acts. Prior work uses a second model to improve readability \cite{jiang2026unusable}. We edit messages while the conversation unfolds and test whether the agent completes the task.
+
+\paragraph{Learning from a user.}
+In SWE-chat, developers interrupt coding agents, correct them and report failures \cite{swechat}. Dialogue SWE-Bench and HiL-Bench let agents ask about incomplete requests \cite{dialogue,hil}. In \taub{}, the customer can also perform actions unavailable to the agent \cite{tau}. These settings make the value of a question depend on the decision that follows \cite{rao,dong}. Prior work examines information an agent knows but omits from a reply \cite{side,remember}. We also study facts it never learns because it never asks.

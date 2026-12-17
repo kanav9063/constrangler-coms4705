@@ -1,0 +1,9 @@
+\section{When a restriction on an explanation reaches the code}
+\label{sec:mention}
+Could a writing rule change a program within a single response? Consider a tutor who wants a student to discover \texttt{sorted} from a hint. The tutor requests an explanation that avoids the name and a reference solution that may use it.
+
+We selected 439 HumanEval+ and MBPP+ problems \cite{evalplus} with eligible calls. For each we chose up to two of the least frequent built-in function or method names used in its reference solution. Qwen3.5-4B, Qwen3.5-35B-A3B, Gemma 4 26B-A4B and DeepSeek V4.1 Flash first explained their approach, then wrote Python code. We compared an unrestricted request, the naming restriction above and an unrelated sentence of similar length.
+
+We checked names in prose, actual calls in code and test outcomes separately. For most models, the fraction of programs calling a target fell by \textbf{7--15 percentage points} under the restriction. One model used the functions more often. The neutral sentence produced no comparable shift. Test accuracy changed little. A program can use a different function and still pass the same tests.
+
+These results measure prompting alone. To train for both goals we implemented direct preference optimization (DPO) \cite{dpo} and group relative policy optimization (GRPO) \cite{grpo} for Qwen3.5-4B on 596 MBPP problems outside MBPP+. DPO favors passing, compliant solutions that match the usual call choice without the rule. GRPO rewards format, correctness, compliance and agreement with unrestricted usage rates.

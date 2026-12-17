@@ -1,0 +1,11 @@
+\section{When longer work notes save effort}
+\label{sec:work}
+Can a change in writing help an agent work more efficiently? In mini-SWE-agent \cite{mini}, the model writes a note, runs a shell command and observes the result. We varied note instructions across 1,350 runs on 100 SWE-bench Verified issues \cite{swebench,verified}. We held the tools and environment fixed and tracked notes, commands, resource use and repairs.
+
+\paragraph{Content and format.}
+We compared free notes with requests to cover three topics (state, action, check) or five (evidence, hypothesis, plan, check, next action), with or without ordered headings. Five conditions across DeepSeek, Gemma and GLM on 50 issues yielded 750 runs. On 50 new issues, nine GLM conditions varied ordering, grouping, headings and format (450 runs).
+
+A further 150 runs compared unrestricted notes, five topics in free form, and unrestricted notes with neutral text added to match the guided prompt's token count. Relative to the padded control, five topics yielded \textbf{42.4\% fewer turns, 45.8\% fewer tokens and 34.9\% lower inference cost}. Notes grew longer, but agents explored less, edited earlier and repeated fewer edits. We detected no statistically significant difference in repair success.
+
+\paragraph{Predicting cost and success.}
+We trained two predictors on the first 1,200 runs, holding out whole issues. A multitask multilayer perceptron predicted cost and success for each prompt before execution. During a run, a gated recurrent unit \cite{gru} used RoBERTa embeddings \cite{roberta} of notes, commands and observations to predict success and remaining computation. Neither consistently beat simpler baselines on unseen issues.

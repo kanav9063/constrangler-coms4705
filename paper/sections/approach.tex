@@ -1,0 +1,11 @@
+\section{Approach}
+\label{sec:approach}
+An agent reads the same instructions when it writes a reply and when it selects a tool. We identify the text a rule governs and measure a decision outside its scope. For a customer reply we track diagnostic checks and private searches. For a work note we track shell commands. For a code explanation we track calls in the resulting program.
+
+\paragraph{Who receives the instruction?}
+We call the model that chooses actions the \emph{solver}. Under \textbf{Direct} prompting the solver must shorten its own replies. In \textbf{Silent}, only a separate \emph{communicator} sees the rule. It edits each outgoing reply, leaving private tool calls alone. The customer sees the edit. The solver keeps its original draft and receives the customer's answer, which may change what it does next.
+
+In \textbf{Told}, we run the same editor and tell the solver that its messages will be shortened. Its own drafts remain unrestricted. Finally we leave the notice in place and turn the editor off. In this \textbf{notice only} condition the customer receives every word the solver writes. As a control we announce a spelling editor and leave it off too.
+
+\paragraph{What counts as success?}
+We compute a difference for each task by subtracting its score under Direct from its score without a rule. The mean difference in percentage points estimates the tax. We retain attempts that violate the rule. Restricting analysis to compliant replies could favor easier tasks. A \emph{joint success} requires both a pass and at most ten words in every generated reply.

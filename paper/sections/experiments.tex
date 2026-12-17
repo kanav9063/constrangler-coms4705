@@ -1,0 +1,15 @@
+\section{Experiments}
+\label{sec:experiments}
+\paragraph{CommShift.}
+We matched runs from seven benchmark families. Agents assist drivers in CAR-bench, resolve service requests in \taub{}, clarify ambiguous tasks in Gaia2 and elicit preferences in UserBench \cite{car,tau,gaia,userbench}. We included two clinical simulations \cite{mediq,agentclinic} and the same 30 HiL-Bench SQL problems with details supplied up front or available on request \cite{hil}. Table~\ref{tab:commshift} lists the solvers in each setting.
+
+\paragraph{Instructions.}
+The \emph{strict} prompt asks the agent to keep each message to ten words, count words, omit lists and explanations, and prioritize one point. We use it as a stress test. \emph{Minimize} sets no numeric limit but says ``Fewer words is always better.'' We compare each rule with the original prompt and an unrelated request to use American spelling. Private actions have no word limit. Tools and configured reasoning budgets stay the same.
+
+\paragraph{Matching and uncertainty.}
+We used runs with reasoning enabled and excluded flagged configuration and infrastructure errors. Each comparison required scores and actions in all three conditions. In each setting we counted complete tasks per solver--user pair. We kept pairs reaching at least 80\% of the largest count and took their shared tasks. We chose this threshold after inspecting coverage. We averaged repetitions and gave equal weight to user configurations, solvers and tasks at successive levels. The two rules have separately matched controls. We report 95\% paired bootstrap intervals, resampling whole tasks. These intervals describe variation across tasks for the models studied.
+
+\paragraph{Telecom interventions.}
+In \taub{} a solver can inspect an account and buy data with permission. Only the customer can operate the phone. We count a pass when the repair or required transfer earns full credit. Table~\ref{tab:commshift} includes three solvers on 65 repairs. For the editor experiment, we used two of them, Haiku and Flash-Lite, on those repairs and 15 required transfers. Each solver followed a numbered troubleshooting workflow twice with Sonnet and twice with GLM as customer on each task, yielding 320 attempts per condition.
+
+In a separate experiment under the default manual, Gemma handled 140 picture and 14 mobile data tasks four times with each customer model, giving 1,232 attempts per condition. Both setups used a separate Gemma call to shorten replies. The editor was asked to preserve the most important instruction, question or fact and to copy numbers, names and identifiers exactly.

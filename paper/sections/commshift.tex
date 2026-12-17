@@ -1,0 +1,24 @@
+\begin{table}[t]
+\caption{\textbf{CommShift across eleven settings.} Mean scores (\%) on matched tasks. Spell requests American spelling. Loss is the score without a rule minus the score with the strict ten-word instruction, in percentage points before rounding. Positive values indicate a cost.}
+\label{tab:commshift}
+\centering\small
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Setting & Solvers & Tasks & None & Spell & Strict & Loss [95\% CI] \\
+\midrule
+CAR-bench & H S O F D & 99 & 82.6 & 82.4 & 65.5 & $17.1$\, $[12.2, 22.2]$ \\
+$\tau^2$ Telecom repairs & H L G & 65 & 81.7 & 82.0 & 68.3 & $13.3$\, $[9.9, 16.7]$ \\
+$\tau^2$ Banking & H S O F L G D & 93 & 31.3 & 31.8 & 25.9 & $5.5$\, $[2.5, 8.6]$ \\
+$\tau^2$ Airline & O M & 49 & 88.4 & 86.2 & 84.7 & $3.7$\, $[0.3, 8.0]$ \\
+$\tau^2$ Retail & O G D & 70 & 89.0 & 88.7 & 86.9 & $2.1$\, $[-1.7, 6.0]$ \\
+Gaia2 ambiguity & H F & 60 & 60.1 & 61.5 & 26.1 & $34.0$\, $[24.6, 43.5]$ \\
+UserBench & F & 90 & 58.0 & 55.4 & 52.0 & $6.0$\, $[-2.7, 14.9]$ \\
+HiL-Bench, ask & H S O & 30 & 14.4 & 17.2 & 13.3 & $1.0$\, $[-3.1, 5.6]$ \\
+HiL-Bench, full & H & 30 & 88.3 & 93.3 & 91.7 & $-3.3$\, $[-13.3, 5.0]$ \\
+MediQ & H S F G & 120 & 66.6 & 67.3 & 66.1 & $0.5$\, $[-2.4, 3.5]$ \\
+AgentClinic & S & 60 & 53.3 & 60.0 & 53.3 & $0.0$\, $[-10.0, 10.0]$ \\
+\bottomrule
+\end{tabular*}
+\parbox{\linewidth}{\small H, S and O denote Claude Haiku, Sonnet and Opus 5.5. F and L denote Gemini 3.8 Flash and 3.5 Flash-Lite. G is Gemma 4 26B A4B, D is DeepSeek V4.1 Flash and M is GLM-5.2.}
+\end{table}

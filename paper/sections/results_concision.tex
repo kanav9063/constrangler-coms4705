@@ -1,0 +1,118 @@
+\section{When a communication rule changes the work}
+\label{sec:results}
+\input{sections/commshift}
+
+\subsection{What a lower score tells us}
+Under Strict, scores fell below both controls in nine of eleven settings and 24 of 32 solver--setting pairs. Intervals excluded zero against both controls in four settings (Table~\ref{tab:commshift}). Under Minimize, six settings scored below both controls and the median loss was 0.06 points.
+
+A driver may reach the right destination without hearing about alternative routes. Under Strict on CAR-bench, correct final states fell from 96.0\% to 95.0\%, while policy compliance fell from 87.0\% to 67.5\%. The largest loss, on Gaia2, also depends on how the benchmark grades replies.
+
+In banking, all seven solvers searched policies less often under Strict than without a rule. Mean searches per task fell from 14.0 to 12.3, compared with 13.8 under spelling. These private actions changed, but which checks mattered? Telecom lets us trace a missing check to the state of a phone.
+
+\subsection{Can the customer get a short reply and a working phone?}
+\label{sec:editing}
+\begin{table}[htbp]
+\caption{\textbf{Who should shorten the reply?} Each row covers 320 attempts. Words per chat excludes the greeting. Short replies contain at most ten words. Joint counts passes where all replies were short.}
+\label{tab:delivery}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Solver & Condition & Words per chat & Passes & Short replies & Joint \\
+\midrule
+Haiku & No rule & 461.8 & 308 & 0.2\% & 0 \\
+ & Direct & 90.2 & 258 & 69.5\% & 11 \\
+ & Silent & 90.7 & \textbf{310} & 92.1\% & 134 \\
+ & Told & 85.3 & 295 & 94.0\% & \textbf{149} \\
+\midrule
+Flash-Lite & No rule & 271.9 & 238 & 0.4\% & 0 \\
+ & Direct & 63.9 & 227 & 98.9\% & 219 \\
+ & Silent & 64.8 & \textbf{256} & 94.4\% & 165 \\
+ & Told & 64.2 & 247 & 99.2\% & \textbf{234} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Haiku's customers received 90.2 words per chat under Direct and 90.7 under Silent. The difference was 0.53 words \ci{-2.96}{4.15}. Failures fell from \textbf{62 to 10} in 320 attempts, an 84\% relative reduction (Table~\ref{tab:delivery}). Success rose by 16.3 points \ci{10.9}{21.9}. The gain held for both customer models in both trials. All 52 additional passes were repairs, and joint successes rose from 11 to 134.
+
+Silent editing gave Flash-Lite 29 more passes. It already met the limit in 98.9\% of direct replies, and occasional overlong edits reduced joint successes from 219 to 165. Both solvers passed most often with Silent and achieved the most joint successes with Told.
+
+\subsection{Does the solver need to know about the editor?}
+\label{sec:notice}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/notice.pdf}
+\caption{\textbf{Announcing the editor reduced Gemma's success.} In Direct, Gemma must meet the limit. In Silent and Told, an editor shortens replies. Only Told announces it. In the last pair, we announce an edit and send drafts unchanged. Each row covers 1,232 attempts under the default manual. Draft and Sent give words per reply. Handoffs count attempts with a transfer request.}
+\label{fig:notice}
+\end{figure}
+
+Under Silent with the default manual, Gemma drafted 65.3 words per reply and the customer received 8.6. We left the editor running and told Gemma about it. Drafts shrank to 10.7 words. Success fell from \textbf{47.9\% to 29.1\%}, a loss of 18.8 points \ci{15.2}{22.2}. Gemma requested a human in 208 more conversations (Figure~\ref{fig:notice}).
+
+Was the editor shortening already short drafts too far? We turned it off and kept the notice. Every word reached the customer, yet success was only 26.8\%. When we announced a spelling edit instead, success rose to 52.2\%. Neither editor ran. The difference was 25.4 points \ci{21.8}{29.0}.
+
+Silent also outperformed Told and Direct for two styles without numeric limits. For Minimize, Gemma scored 20.9\% with Direct, 47.2\% with Silent and 41.5\% with Told. For Caveman, a terse writing style \cite{brussee2026caveman}, the corresponding scores were 31.0\%, 51.0\% and 45.4\%.
+
+\paragraph{Where did Gemma get stuck?}
+The manual refers to tools only the customer can use. Gemma sometimes tried to call them itself. In 1,120 selected replays after a tool error, Gemma requested a human next in 57 cases without a rule and 107 under Strict. A paragraph specifying who could operate the phone reduced those counts to zero and one. A similarly long generic paragraph yielded 43 and 117.
+
+In full conversations, clarifying tool ownership and revising six related instructions reversed the ordering of Silent and Told (61.9\% and 68.6\%). That comparison cannot isolate one change. With Haiku and Flash-Lite on the numbered workflow, all six planned tests of editor notices were inconclusive after Holm correction (smallest adjusted $p=0.127$).
+
+\paragraph{Can a notice change a private action?}
+After requesting one phone record, Gemma can start another lookup or wait. We replayed the same conversation, recorded reasoning and first call under both notices, once per task. Both notices occupied 40 tokens. Across 154 replays the mean next-token probability of starting any new call fell from 18.18\% with the spelling notice to 1.03\% with the ten-word notice.
+
+We tested how Gemma represented the same words under the two notices. At the last step of the spelling replay, we replaced its stored attention keys and values for the manual, tools and conversation with those from the ten-word run \cite{patching}. This activation swap left the notice, reasoning and first call intact, yet reduced the mean to 9.54\%. Waiting complies with the manual. The swap shows how an instruction can affect timing. Which choices actually cost repairs?
+
+\subsection{Which question changes the repair?}
+\label{sec:diagnosis}
+In 56 paired attempts Haiku passed without a rule and failed under Direct. Customers ran a speed test in 50 of the successes and 16 of the failures. By then the conversations had diverged. We returned to the point in Figure~\ref{fig:overview}, before the customer had measured speed.
+
+\paragraph{Hold the conversation fixed.}
+We chose 20 tasks where mobile data was enabled but pictures still failed. For each task we drew one history from No rule and one from Direct. We sampled two replies per history and instruction. Haiku requested a speed test first in 53 of 80 replies without a rule, 50 under spelling and 52 under ``Be concise.'' The count fell to 35 under Minimize and 33 under Strict. Of those 33, 28 fit within ten words. Wi-Fi Calling rose from 17 to 33 first requests.
+
+\paragraph{What replaces the speed test?}
+The workflow asks the agent to verify connectivity before continuing. We varied which check the workflow pointed to next, independently of the order in which the checks appeared on the page. Across 16 scripts, two proposed next steps, two print orders and four draws, Haiku never advanced early under Strict with signal strength alone. With 5G and data enabled but speed unmeasured, it advanced in 119 of 256 decisions under Strict versus 30 under spelling.
+
+When the next step changed from Wi-Fi Calling to permissions, requests about permissions rose from zero to 53 of 128 under Strict. Of these 53 requests, 35 took eleven words. All 134 speed requests across both versions fit. Haiku sometimes skipped a check in favor of a \emph{longer} question.
+
+\paragraph{Change the fault behind the same symptoms.}
+We made two copies of the phone for each of 24 selected histories from 13 tasks. One copy had a data outage. On the other, Wi-Fi Calling interfered with pictures. Both retained the same additional local fault. We supplied a question \emph{and its true answer}, then let Haiku continue under the strict rule with Sonnet as customer. We sampled each continuation twice.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/diagnosis.pdf}
+\caption{\textbf{A speed test helps when data is down.} Haiku repairs by hidden fault. In A, Haiku operates under a strict ten-word rule after a supplied exchange or chooses freely (24 histories, two draws). In B, each phone needs one switch changed (16 scripts, two draws). Spelling requests American spelling. Strict imposes the ten-word rule.}
+\label{fig:faults}
+\end{figure}
+
+With data down, Haiku repaired 43 of 48 phones after the speed test and five after the Wi-Fi check. With Wi-Fi Calling at fault, either opening yielded all 48 repairs (Figure~\ref{fig:faults}). A separate test held the opening Wi-Fi exchange fixed and varied the rule afterward. Customers later ran a speed test in 14 of 52 cases under spelling and only one under Strict.
+
+\paragraph{Predict a failure on a new phone.}
+A data outage might simply take more work to repair. We built two phones in France, each one switch away from working. One needed roaming enabled, the other needed Wi-Fi Calling disabled. We verified both fixes in the simulator. Before sampling, we predicted a larger loss on roaming when the customer had yet to mention travel. Across 16 new scripts with two trials each, roaming repairs fell from 24 to 10 under Strict relative to spelling. All 32 Wi-Fi repairs succeeded under either rule. The roaming loss was 68.8 points in one trial and 18.8 in the other.
+
+\subsection{How much can perfect code recover?}
+\label{sec:code}
+We built 32 Python tasks with three unstated binary requirements each. Should a clock use 12 or 24 hours, pad single-digit hours, and show minutes on the hour? Each function has eight equally likely specifications. All 896 pairs within functions conflict on at least one common input.
+
+Haiku and Sonnet had up to 14 decisions to clarify each request and submit unrestricted code. Another Haiku instance identified question topics without seeing the answers. Software supplied the corresponding facts. Users shared each sampled action until their answers differed. Even a perfect programmer can satisfy at most one of the users who share a final conversation. The number of distinct conversations therefore bounds the number of passes.
+
+\begin{table}[htbp]
+\caption{\textbf{What the conversation leaves possible.} Per rule, 32 functions, eight users, two solvers and two trials yield 1,024 outcomes. Maximum counts final histories, including timeouts. The audit corrected dictionary ordering and a checker that rejected valid Python.}
+\label{tab:code}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Instruction & Original passes & Audited passes & Maximum possible \\
+\midrule
+No rule & 775 & 818 & 901 \\
+American spelling & 746 & 788 & 915 \\
+``Be concise.'' & 788 & 808 & 908 \\
+Minimize words & 731 & 740 & 805 \\
+Ten-word limit alone & 509 & 525 & 621 \\
+Strict ten-word rule & 601 & 613 & 711 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Strict allowed at most \textbf{711 passes}. The unrestricted solvers achieved 775 before the audit and 818 afterward (Table~\ref{tab:code}). Better code alone could never close this gap on these conversations. Sonnet's strict maximum (355) fell 100 short of its audited spelling score (455). Haiku's maximum (356) still exceeded its spelling score (333).
+
+On the first trial, Sonnet opened with a question on all 32 functions without a notice. Told to expect a ten-word edit, it submitted code immediately on eight. No customer had replied and there was no message to edit. On the clock task its chosen format satisfied one of eight users. Sonnet's audited passes fell from 227 to 132 of 256. Haiku's rose from 182 to 188.

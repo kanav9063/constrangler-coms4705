@@ -1,0 +1,12 @@
+\section{Discussion}
+On telecom, Haiku included a price in all 96 purchase drafts under Silent. The editor dropped it nine times. All nine attempts passed. An editor can preserve a price the solver has already written. It cannot recover a user's preferred time format from a conversation in which nobody asked.
+
+\paragraph{Preserve information the solver already has.}
+On 100 CAR-bench tasks, Sonnet scored 89\% without a rule, 68\% under Direct and 55\% with a ten-word editor. The editor removed every explicit count of alternative routes we found in 26 drafts. An editor allowed to exceed the limit to preserve facts retained 41 of 50 counts across two trials and scored 84\%. On route tasks, customers received 119 words per conversation instead of 53.
+
+\paragraph{Let the solver plan before imposing the rule.}
+On a separate set of 24 Python tasks, Haiku, Sonnet, Opus and Flash could ask a simulated Sonnet user about three missing requirements. Each solver made three attempts per task. Without a rule, the solvers passed 222 of 288 cases. They passed 223 with ``Be concise.'' and 181 under Strict. We also tested a published guideline \cite{anthropic} allowing 25 words between tool calls and 100 in the final reply unless more were needed. It yielded 203 passes.
+
+We then asked each solver to save a private list of questions before speaking. With Minimize active throughout, solvers planned 4.3 questions on average. When they planned under spelling and received Minimize afterward, they planned 5.9. Passes rose from 206 to 224 of 288, a gain of 6.3 points \ci{1.7}{11.1}. Users received 22 more words per conversation.
+
+\paragraph{Limits.} Our customers are simulations \cite{sims}. Replays hold their responses fixed up to a decision. Later outcomes still depend on the customer. The paired faults and conflicting requirements test when a missing question can matter. They cannot tell us how often it matters in real conversations. In telecom the editor adds a model call and can change the content. The solver and editor receive different prompts with the same word target. We cannot attribute the entire performance difference to one diagnostic choice.
